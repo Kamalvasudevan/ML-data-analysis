@@ -1,0 +1,12 @@
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+sqlalchemy==2.1.9
+mysql-connector-python==9.6.0
+streamlit==1.68.0
+streamlit-option-menu==0.4.0
+plotly==7.2.0
+pymysql==1.2.4
+jupyterlab==4.6.6
+ipykernel==7.4.0
