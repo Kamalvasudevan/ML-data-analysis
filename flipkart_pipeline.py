@@ -198,7 +198,7 @@ def load_mysql(cleaned):
         raise FileNotFoundError(f"Missing private MySQL client configuration: {CONFIG}")
     engine = create_engine(
         "mysql+mysqlconnector://",
-        connect_args={"option_files": str(CONFIG), "database": "flipkart_analytics"},
+        connect_args={"option_files": str(CONFIG), "database": "flipkart_analytics", "use_pure": True},
     )
     metadata = MetaData()
     tables = {}

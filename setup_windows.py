@@ -110,7 +110,7 @@ def create_database(mysql):
     try:
         connection = mysql.connect(
             host=host, port=port, user=admin_user, password=admin_password,
-            connection_timeout=10,
+            connection_timeout=10, use_pure=True,
         )
     finally:
         admin_password = None
@@ -168,7 +168,7 @@ def configure_database():
     if not CONFIG.exists():
         create_database(mysql)
     connection = mysql.connect(
-        option_files=str(CONFIG), database=DATABASE, connection_timeout=10
+        option_files=str(CONFIG), database=DATABASE, connection_timeout=10, use_pure=True
     )
     try:
         cursor = connection.cursor()
@@ -204,7 +204,7 @@ def configure_database():
         print("Existing project database detected; no data was overwritten.")
 
     connection = mysql.connect(
-        option_files=str(CONFIG), database=DATABASE, connection_timeout=10
+        option_files=str(CONFIG), database=DATABASE, connection_timeout=10, use_pure=True
     )
     try:
         cursor = connection.cursor()

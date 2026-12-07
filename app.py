@@ -114,7 +114,7 @@ def get_engine():
         raise FileNotFoundError("The private MySQL project configuration file is missing.")
     return create_engine(
         "mysql+mysqlconnector://",
-        connect_args={"option_files": str(CONFIG), "database": "flipkart_analytics"},
+        connect_args={"option_files": str(CONFIG), "database": "flipkart_analytics", "use_pure": True},
         pool_pre_ping=True,
     )
 
